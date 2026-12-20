@@ -23,9 +23,9 @@ spec:
       nodeSelector:
 {{ toYaml . | indent 8 }}
     {{- end }}
-      {{- with .Values.csi.controller.tolerations }}
-        tolerations:
-      {{ toYaml . | indent 8 }}
+    {{- with .Values.csi.controller.tolerations }}
+      tolerations:
+{{ toYaml . | indent 8 }}
     {{- end }}
       containers:
         - name: csi-provisioner
