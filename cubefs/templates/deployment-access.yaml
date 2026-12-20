@@ -28,8 +28,8 @@ spec:
       {{ toYaml . | indent 2 }}
       {{- end }}
       {{- with .Values.blobstore_access.tolerations }}
-          tolerations:
-      {{ toYaml . | indent 2 }}
+      tolerations:
+{{ toYaml . | indent 8 }}
       {{- end }}
       initContainers:
         - name: init-check

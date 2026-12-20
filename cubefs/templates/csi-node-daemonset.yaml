@@ -23,9 +23,9 @@ spec:
       nodeSelector:
 {{ toYaml . | indent 8 }}
     {{- end }}
-      {{- with .Values.csi.node.tolerations }}
-        tolerations:
-      {{ toYaml . | indent 8 }}
+    {{- with .Values.csi.node.tolerations }}
+      tolerations:
+{{ toYaml . | indent 8 }}
     {{- end }}
       containers:
         - name: csi-node-driver-registrar
