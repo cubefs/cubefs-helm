@@ -32,8 +32,8 @@ spec:
       {{ toYaml . | indent 2 }}
       {{- end }}
       {{- with .Values.blobstore_clustermgr.tolerations }}
-          tolerations:
-      {{ toYaml . | indent 2 }}
+      tolerations:
+{{ toYaml . | indent 8 }}
       {{- end }}
       containers:
         - name: clustermgr
